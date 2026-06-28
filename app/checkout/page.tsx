@@ -22,7 +22,7 @@ const STEPS: { id: Step; label: string }[] = [
   { id: "cart", label: "Keranjang" },
   { id: "delivery", label: "Pengiriman" },
   { id: "summary", label: "Ringkasan" },
-  { id: "konfirmasi", label: "Konfirmasi" },
+  { id: "confirm", label: "Konfirmasi" },
 ];
 
 // ── STEP INDICATOR ──
