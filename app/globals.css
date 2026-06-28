@@ -1,0 +1,78 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap");
+
+@import "tailwindcss";
+
+@theme inline {
+  /* Brand Colors */
+  --color-navy: #0A2E5C;
+  --color-navy-dark: #071e3d;
+  --color-navy-light: #0d3a73;
+  --color-beige: #C7B18A;
+  --color-beige-light: #EDE3D3;
+  --color-beige-muted: rgba(199, 177, 138, 0.15);
+  --color-off-white: #F8F6F2;
+  --color-charcoal: #333333;
+  --color-muted: #888888;
+
+  /* Fonts */
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+
+  /* Shadows */
+  --shadow-navy: 0 8px 32px rgba(10, 46, 92, 0.25);
+  --shadow-beige: 0 8px 24px rgba(199, 177, 138, 0.3);
+  --shadow-card: 0 2px 16px rgba(0, 0, 0, 0.06);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  height: 100%;
+  /* Prevent iOS bounce */
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-off-white);
+  color: var(--color-charcoal);
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100%;
+  /* Mobile-first: prevent text resize on orientation change */
+  -webkit-text-size-adjust: 100%;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 0; height: 0; }
+
+/* ── SELECTION ── */
+::selection {
+  background: rgba(199, 177, 138, 0.3);
+  color: #0A2E5C;
+}
+
+/* ── FONT UTILITIES ── */
+.font-serif { font-family: var(--font-serif); }
+.font-sans  { font-family: var(--font-sans); }
+
+/* ── GRAIN TEXTURE ── */
+.grain::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+}
+
+/* ── SAFE AREA (iPhone notch) ── */
+.safe-top    { padding-top: env(safe-area-inset-top); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
