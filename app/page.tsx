@@ -8,6 +8,7 @@ import { useCart } from "@/stores/cart";
 import { cn } from "@/lib/utils";
 import Link from "next/link";
 import { useRef } from "react";
+import Image from "next/image";
 
 const stagger: Variants = {
   hidden: {},
@@ -22,67 +23,87 @@ const fadeUp: Variants = {
 function Hero() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [0, 60]);
-  const opacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
+  const y = useTransform(scrollYProgress, [0, 1], [0, 50]);
 
   return (
-    <section ref={ref} className="relative bg-[#0A2E5C] overflow-hidden" style={{ minHeight: 300, maxHeight: 380 }}>
-      <div className="absolute inset-0 bg-gradient-to-b from-[#071e3d] via-[#0A2E5C] to-[#0A2E5C]" />
+    <section ref={ref} className="relative bg-[#0A2E5C] overflow-hidden" style={{ minHeight: 360 }}>
+      <div className="absolute inset-0" style={{ background: "linear-gradient(135deg, #071e3d 0%, #0A2E5C 60%, #0d3a73 100%)" }} />
 
       {/* Sparkle dots */}
       {[
-        { top: "15%", right: "20%", dur: 2.0 },
-        { top: "25%", right: "45%", dur: 2.4 },
-        { top: "40%", right: "15%", dur: 2.8 },
-        { top: "20%", right: "60%", dur: 3.2 },
-        { top: "35%", right: "32%", dur: 2.6 },
-        { top: "10%", right: "38%", dur: 3.0 },
+        { top: "12%", left: "60%", dur: 2.0 },
+        { top: "28%", left: "72%", dur: 2.4 },
+        { top: "50%", left: "58%", dur: 2.8 },
+        { top: "18%", left: "85%", dur: 3.2 },
+        { top: "38%", left: "80%", dur: 2.6 },
+        { top: "8%",  left: "50%", dur: 3.0 },
       ].map((dot, i) => (
         <motion.div
           key={i}
           className="absolute w-1 h-1 rounded-full bg-[#C7B18A]"
-          style={{ top: dot.top, right: dot.right }}
-          animate={{ opacity: [0.2, 0.9, 0.2], scale: [0.8, 1.5, 0.8] }}
-          transition={{ duration: dot.dur, repeat: Infinity, delay: i * 0.3 }}
+          style={{ top: dot.top, left: dot.left }}
+          animate={{ opacity: [0.15, 0.85, 0.15], scale: [0.8, 1.6, 0.8] }}
+          transition={{ duration: dot.dur, repeat: Infinity, delay: i * 0.35 }}
         />
       ))}
 
-      {/* Food image area */}
-      <motion.div
-        className="absolute top-4 right-4 flex items-center justify-center rounded-2xl bg-[#C7B18A]/10 border border-[#C7B18A]/20"
-        style={{ width: "52%", top: 16, right: 16, bottom: 32, y }}
-      >
-        <span className="text-7xl">🥟</span>
-      </motion.div>
-
-      {/* Text */}
-      <motion.div
-        className="relative z-10 px-6 pt-10 pb-12"
-        style={{ opacity }}
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <p className="text-[#C7B18A] text-[10px] tracking-[0.3em] uppercase mb-2">Cairo, Egypt</p>
-        <h1 className="text-white text-5xl font-semibold leading-tight mb-1" style={{ fontFamily: "var(--font-serif)" }}>
-          Meowchi
-        </h1>
-        <p className="text-[#C7B18A] text-lg italic mb-6" style={{ fontFamily: "var(--font-serif)" }}>
-          delight in every bite
-        </p>
-        <a
-          href={`https://wa.me/${WA_ADMIN}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 bg-[#C7B18A] text-[#0A2E5C] text-sm font-semibold px-5 py-2.5 rounded-full active:scale-95 transition-transform"
+      {/* Layout: text left, image right */}
+      <div className="relative z-10 flex items-end" style={{ minHeight: 360, paddingBottom: 40 }}>
+        {/* Text — left half */}
+        <motion.div
+          style={{ paddingLeft: 24, paddingRight: 12, paddingTop: 48, width: "54%" }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, ease: "easeOut" }}
         >
-          <svg viewBox="0 0 24 24" className="w-4 h-4 fill-[#0A2E5C]" aria-hidden="true">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
-            <path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.566 4.14 1.545 5.875L0 24l6.336-1.51A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.799 9.799 0 01-5.031-1.383l-.36-.214-3.762.897.953-3.669-.234-.374A9.771 9.771 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z" />
-          </svg>
-          Pesan Sekarang
-        </a>
-      </motion.div>
+          <p style={{ color: "#C7B18A", fontSize: 10, letterSpacing: "0.3em", textTransform: "uppercase", marginBottom: 10 }}>
+            Cairo, Egypt
+          </p>
+          <h1 style={{ fontFamily: "var(--font-serif)", color: "white", fontSize: 46, fontWeight: 600, lineHeight: 1.05, marginBottom: 6 }}>
+            Meowchi
+          </h1>
+          <p style={{ fontFamily: "var(--font-serif)", color: "#C7B18A", fontSize: 17, fontStyle: "italic", marginBottom: 24 }}>
+            delight in every bite
+          </p>
+          <a
+            href={`https://wa.me/${WA_ADMIN}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              display: "inline-flex", alignItems: "center", gap: 8,
+              background: "#C7B18A", color: "#0A2E5C",
+              fontSize: 13, fontWeight: 600,
+              padding: "10px 18px", borderRadius: 999,
+            }}
+          >
+            <svg viewBox="0 0 24 24" style={{ width: 15, height: 15, fill: "#0A2E5C" }} aria-hidden="true">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z" />
+              <path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.566 4.14 1.545 5.875L0 24l6.336-1.51A11.954 11.954 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.818a9.799 9.799 0 01-5.031-1.383l-.36-.214-3.762.897.953-3.669-.234-.374A9.771 9.771 0 012.182 12C2.182 6.57 6.57 2.182 12 2.182S21.818 6.57 21.818 12 17.43 21.818 12 21.818z" />
+            </svg>
+            Pesan Sekarang
+          </a>
+        </motion.div>
+
+        {/* Food image — right side, full height */}
+        <motion.div
+          style={{ position: "absolute", top: 0, right: 0, width: "56%", bottom: 0 }}
+          animate={{ y: [0, -5, 0] }}
+          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+        >
+          <Image
+            src="/images/hero.png"
+            alt="Meowchi food"
+            fill
+            style={{ objectFit: "cover", objectPosition: "center" }}
+            priority
+          />
+          {/* Blend gradient: left edge blends into navy */}
+          <div style={{
+            position: "absolute", inset: 0,
+            background: "linear-gradient(to right, #0A2E5C 0%, rgba(10,46,92,0.6) 35%, transparent 70%)"
+          }} />
+        </motion.div>
+      </div>
 
       {/* Wave */}
       <div className="absolute bottom-0 left-0 right-0">
@@ -148,10 +169,11 @@ function MenuCard({ item, categoryId, available }: {
     <motion.div
       variants={fadeUp}
       className={cn(
-        "bg-white rounded-2xl p-4 border border-[#EAEAEA]",
+        "bg-white rounded-2xl p-4",
         !available && "opacity-60"
       )}
-      whileHover={available ? { y: -2, boxShadow: "0 8px 28px rgba(10,46,92,0.09)" } : {}}
+      style={{ boxShadow: "0 2px 12px rgba(10,46,92,0.07)", border: "1px solid #F0EDE8" }}
+      whileHover={available ? { y: -2, boxShadow: "0 8px 24px rgba(10,46,92,0.12)" } : {}}
     >
       <p className="font-semibold text-[#0A2E5C] text-[15px] mb-0.5">{item.name}</p>
       <p className="text-[#888] text-xs leading-relaxed mb-3">{item.description}</p>
@@ -215,13 +237,47 @@ function MenuCard({ item, categoryId, available }: {
   );
 }
 
+// ── CATEGORY PHOTO HEADER ──
+const CATEGORY_PHOTOS: Record<string, string> = {
+  dimsum: "/images/categories/dimsum.jpg",
+  "mochi-cream": "/images/categories/mochi.jpg",
+};
+
 // ── MENU SECTION ──
 function MenuSection({ activeCategoryId }: { activeCategoryId: string }) {
   const category = MENU.find((c) => c.id === activeCategoryId);
   if (!category) return null;
+  const photo = CATEGORY_PHOTOS[activeCategoryId];
 
   return (
     <div className="px-4 pb-4">
+      {/* Category photo banner */}
+      {photo && category.available && (
+        <motion.div
+          key={activeCategoryId + "-photo"}
+          initial={{ opacity: 0, scale: 0.97 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.35 }}
+          className="relative rounded-2xl overflow-hidden mb-4"
+          style={{ height: 160 }}
+        >
+          <Image
+            src={photo}
+            alt={category.name}
+            fill
+            style={{ objectFit: "cover", objectPosition: "center 30%" }}
+          />
+          <div style={{
+            position: "absolute", inset: 0,
+            background: "linear-gradient(to top, rgba(10,46,92,0.75) 0%, transparent 60%)"
+          }} />
+          <div className="absolute bottom-3 left-4">
+            <p className="text-[#C7B18A] text-[10px] tracking-[0.25em] uppercase">{category.emoji} {category.name}</p>
+            <p className="text-white font-semibold text-lg" style={{ fontFamily: "var(--font-serif)" }}>{category.tagline}</p>
+          </div>
+        </motion.div>
+      )}
+
       {!category.available && (
         <motion.div
           initial={{ opacity: 0, y: -8 }}
